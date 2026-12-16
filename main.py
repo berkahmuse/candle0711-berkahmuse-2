@@ -22,13 +22,20 @@ Cure 7 days before first burn (14 for full throw); the woods deepen, the lavende
 Safety: trim the wick to 5 mm before every burn, burn at most 4 hours, never leave it unattended, stop with 1 cm of wax left."""
 
 
+def validate(text: str) -> str | None:
+    """Return an error message if *text* is not a valid entry, else None."""
+    if not 1 <= len(text) <= 1000:
+        return f"entry length {len(text)} outside 1-1000"
+    if not text.strip():
+        return "entry is only whitespace"
+    return None
+
+
 def main() -> int:
     text = ENTRY
-    if not 1 <= len(text) <= 1000:
-        print(f"entry length {len(text)} outside 1-1000", file=sys.stderr)
-        return 1
-    if not text.strip():
-        print("entry is only whitespace", file=sys.stderr)
+    error = validate(text)
+    if error is not None:
+        print(error, file=sys.stderr)
         return 1
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
